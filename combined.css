@@ -109,3 +109,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid #aa5181; outline-offs
 .intro-caption{font:700 clamp(20px,5vw,32px) Caveat,cursive;text-align:center;padding:0 15px}
 #skip-intro{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));right:18px}
 .dance-mascot{width:min(180px,55vw);height:auto;aspect-ratio:1;object-fit:contain;filter:none;border-radius:0}
+
+/* Original velvet stage and midnight countdown, shown before the keypad. */
+.birthday-intro{background:radial-gradient(ellipse at center,#51112e,#210416 70%);color:#ffd991}
+.stage-curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:repeating-linear-gradient(90deg,#47000b 0%,#8d1022 9%,#b51c30 17%,#670614 25%,#390009 33%);background-size:110px 100%;box-shadow:0 0 30px #160007;transition:transform .85s ease-in-out;pointer-events:none}
+.stage-curtain.left{left:0}.stage-curtain.right{right:0;transform:scaleX(-1)}
+.curtains-open .stage-curtain.left{transform:translateX(-105%)}.curtains-open .stage-curtain.right{transform:translateX(105%) scaleX(-1)}
+.intro-clock{position:relative;z-index:3;background:linear-gradient(140deg,#ffe49d,#9d651d);width:clamp(170px,52vw,280px);transition:opacity .4s}
+.clock-face{background:#26091e;color:#ffd991;border-color:#f6cb73}
+.clock-face i{animation:none!important;background:#f6cb73}
+.clock-hour{transform:translateX(-50%) rotate(359deg)}.clock-minute{transform:translateX(-50%) rotate(359deg)}
+.intro-digital,.intro-caption,#skip-intro{z-index:3}
+.intro-digital{font:700 clamp(25px,6vw,42px)/1.2 Georgia,serif;letter-spacing:.08em;margin-top:18px;font-variant-numeric:tabular-nums}
+.curtains-open .intro-clock,.curtains-open .intro-digital,.curtains-open .intro-caption,.curtains-open #skip-intro{opacity:0}
