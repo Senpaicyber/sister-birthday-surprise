@@ -70,8 +70,8 @@
       if (elapsed >= 5) { clearInterval(timer); setTimeout(finish, 450); }
     }, 40);
   }
-  // Midnight on December 25 in Nepal (UTC+05:45).
-  const unlockTime = Date.parse('2026-12-25T00:00:00+05:45');
+  // Midnight on December 25 in the device’s local time zone.
+  const unlockTime = new Date(2026, 11, 25, 0, 0, 0).getTime();
   let gateTimer;
   function checkBirthdayDate() {
     const remaining = unlockTime - Date.now();
