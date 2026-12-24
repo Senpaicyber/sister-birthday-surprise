@@ -122,3 +122,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid #aa5181; outline-offs
 .intro-digital,.intro-caption,#skip-intro{z-index:3}
 .intro-digital{font:700 clamp(25px,6vw,42px)/1.2 Georgia,serif;letter-spacing:.08em;margin-top:18px;font-variant-numeric:tabular-nums}
 .curtains-open .intro-clock,.curtains-open .intro-digital,.curtains-open .intro-caption,.curtains-open #skip-intro{opacity:0}
+
+#date-gate{display:none}
+.date-locked #date-gate{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:20px;position:relative;z-index:5}
+.date-locked .birthday-intro,.date-locked .shell,.date-locked .progress,.date-locked #fireworks,.date-locked .modal{display:none!important}
+.date-gate-card{width:min(520px,100%);text-align:center;padding:clamp(24px,6vw,48px);background:#fffaf8;border:1px solid white;border-radius:26px;box-shadow:var(--shadow)}
+.gate-icon{font-size:clamp(48px,12vw,76px);margin:14px 0}
+.date-gate-card h1{font:700 clamp(29px,7vw,46px)/1.12 'Playfair Display',Georgia,serif;margin:12px 0}
+.date-gate-card p{color:var(--muted);line-height:1.55}
+#gate-countdown{display:block;color:var(--rose);font-size:clamp(19px,5vw,29px);font-variant-numeric:tabular-nums}
+.gate-zone{font-size:13px}

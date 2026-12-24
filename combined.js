@@ -22,7 +22,7 @@
     else submitCode();
   });
   function updateDots() { $$('.dot').forEach((dot, i) => { dot.textContent = digits[i] ? '•' : ''; dot.classList.toggle('active', i === digits.length); }); }
-  function addDigit(d) { if ($('#lock').classList.contains('hidden') || digits.length >= 4) return; digits += d; updateDots(); if (digits.length === 4) setTimeout(submitCode, 180); }
+  function addDigit(d) { if (document.documentElement.classList.contains('date-locked')) return; if ($('#lock').classList.contains('hidden') || digits.length >= 4) return; digits += d; updateDots(); if (digits.length === 4) setTimeout(submitCode, 180); }
   function eraseDigit() { digits = digits.slice(0, -1); updateDots(); $('#feedback').textContent = ''; }
   function submitCode() {
     if (digits.length !== 4) return;
@@ -70,7 +70,32 @@
       if (elapsed >= 5) { clearInterval(timer); setTimeout(finish, 450); }
     }, 40);
   }
-  playBirthdayIntro();
+  // Midnight on December 25 in Nepal (UTC+05:45).
+  const unlockTime = Date.parse('2026-12-25T00:00:00+05:45');
+  let gateTimer;
+  function checkBirthdayDate() {
+    const remaining = unlockTime - Date.now();
+    if (remaining <= 0) {
+      clearInterval(gateTimer);
+      document.documentElement.classList.remove('date-locked');
+      playBirthdayIntro();
+      return true;
+    }
+    const seconds = Math.ceil(remaining / 1000);
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor(seconds / 3600) % 24;
+    const minutes = Math.floor(seconds / 60) % 60;
+    const secs = seconds % 60;
+    const pad = n => String(n).padStart(2, '0');
+    $('#gate-countdown').textContent = days + 'd ' + pad(hours) + 'h ' + pad(minutes) + 'm ' + pad(secs) + 's';
+    return false;
+  }
+  if (!checkBirthdayDate()) {
+    gateTimer = setInterval(checkBirthdayDate, 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && document.documentElement.classList.contains('date-locked')) checkBirthdayDate();
+    });
+  }
 
   // Midnight greeting and animated birthday-card detail.
   function startCountdown() {
