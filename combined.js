@@ -2,7 +2,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const PASSCODE = '1996';
+  const PASSCODE = '1225';
   let digits = '';
   let galleryIndex = 0;
   let opened = new Set();
