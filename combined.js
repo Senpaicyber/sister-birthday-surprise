@@ -27,7 +27,7 @@
   function submitCode() {
     if (digits.length !== 4) return;
     if (digits !== PASSCODE) { $('#feedback').textContent = 'That code did not work—try again 💕'; digits = ''; updateDots(); return; }
-    $('#lock').classList.add('hidden'); $('#shell').classList.remove('locked'); $('#nav').classList.remove('hidden'); show('welcome'); startCountdown();
+    $('#lock').classList.add('hidden'); $('#shell').classList.remove('locked'); $('#nav').classList.remove('hidden'); show('welcome'); startCountdown(); playBirthdayIntro();
   }
   window.addEventListener('keydown', e => { if (/^\d$/.test(e.key)) addDigit(e.key); if (e.key === 'Backspace') eraseDigit(); if (e.key === 'Enter') submitCode(); if (e.key === 'Escape') closeModal(); });
 
@@ -45,6 +45,21 @@
   $('#nav').addEventListener('click', e => { const button = e.target.closest('[data-view]'); if (button) show(button.dataset.view); });
   $$('[data-go]').forEach(button => button.addEventListener('click', () => show(button.dataset.go)));
   document.addEventListener('click', e => { const heart = document.createElement('span'); heart.className = 'cursor-heart'; heart.textContent = ['💖','✨','🌸'][Math.floor(Math.random()*3)]; heart.style.left = `${e.clientX}px`; heart.style.top = `${e.clientY}px`; document.body.appendChild(heart); setTimeout(() => heart.remove(), 1000); });
+
+  let introTimer;
+  function playBirthdayIntro() {
+    const intro = $('#birthday-intro');
+    if (!intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    intro.hidden = false;
+    $('#skip-intro').focus({preventScroll:true});
+    const finish = () => {
+      clearTimeout(introTimer);
+      intro.hidden = true;
+      $('#skip-intro').removeEventListener('click', finish);
+    };
+    $('#skip-intro').addEventListener('click', finish);
+    introTimer = setTimeout(finish, 4200);
+  }
 
   // Midnight greeting and animated birthday-card detail.
   function startCountdown() {
@@ -223,6 +238,7 @@
   // The card button points to the surprise teaser in the page markup.
   $('#teaser-yes').addEventListener('click', () => show('archery'));
   $('#teaser-no').addEventListener('click', () => {
+    $('.dance-mascot').src = 'site-assets/shinchan-excited.gif';
     $('#teaser-copy').textContent = 'Shinchan says: pretty please? I made this just for you 🥺💖';
     $('#teaser-no').textContent = 'Okay, show me 🙈';
   });

@@ -88,3 +88,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid #aa5181; outline-offs
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   #fireworks, .cursor-heart, .burst-heart, .confetti-piece { display: none !important; }
 }
+
+/* Opening clouds and midnight clock */
+.birthday-intro[hidden]{display:none!important}
+.birthday-intro{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(155deg,#ffe4ef,#ded5ff 60%,#fff0dc);isolation:isolate}
+.intro-clock{width:clamp(150px,48vw,260px);aspect-ratio:1;border-radius:50%;padding:10px;background:linear-gradient(140deg,#fbd994,#ad7190);box-shadow:0 12px 35px #6d42633b}
+.clock-face{width:100%;height:100%;position:relative;border:3px solid #fff4d8;border-radius:50%;background:#fffaf0;color:#85556f}
+.clock-face span{position:absolute;font-weight:800;font-size:clamp(12px,3vw,20px)}
+.clock-twelve{top:5%;left:50%;transform:translateX(-50%)}.clock-six{bottom:5%;left:50%;transform:translateX(-50%)}.clock-three{right:7%;top:50%;transform:translateY(-50%)}.clock-nine{left:7%;top:50%;transform:translateY(-50%)}
+.clock-face i{position:absolute;bottom:50%;left:50%;transform-origin:50% 100%;border-radius:8px;background:#925b79}
+.clock-hour{width:6px;height:24%;animation:hour-tick 4s ease-out forwards}
+.clock-minute{width:4px;height:34%;animation:minute-tick 4s ease-out forwards}
+.clock-second{width:2px;height:39%;background:#e76d91!important;animation:second-tick 4s linear forwards}
+@keyframes hour-tick{from{transform:translateX(-50%) rotate(359deg)}to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes minute-tick{from{transform:translateX(-50%) rotate(354deg)}to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes second-tick{from{transform:translateX(-50%) rotate(-180deg)}to{transform:translateX(-50%) rotate(0deg)}}
+.intro-cloud{position:absolute;z-index:-1;width:65vw;height:18vw;min-height:75px;border-radius:50%;background:#fff7;filter:blur(2px);animation:cloud-drift 4s ease-in-out both}
+.cloud-one{top:15%;left:-25%}.cloud-two{bottom:15%;right:-25%;animation-direction:reverse}
+@keyframes cloud-drift{from{transform:translateX(0) scale(.8)}to{transform:translateX(30%) scale(1.3)}}
+.intro-caption{font:700 clamp(20px,5vw,32px) Caveat,cursive;text-align:center;padding:0 15px}
+#skip-intro{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));right:18px}
+.dance-mascot{width:min(180px,55vw);height:auto;aspect-ratio:1;object-fit:contain;filter:none;border-radius:0}
